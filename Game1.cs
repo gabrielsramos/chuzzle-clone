@@ -99,6 +99,9 @@ public class Game1 : Game
     protected override void Update(GameTime gameTime)
     {
         ActiveScene.Update(gameTime);
+#if DEBUG
+        InputFocusProbe.Update(this);
+#endif
         
         base.Update(gameTime);
     }

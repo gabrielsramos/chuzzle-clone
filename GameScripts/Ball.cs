@@ -15,6 +15,10 @@ public enum BallAnimations { Idle, Exploding }
 
 public enum BallColor { Green, Blue, Purple, Red, Yellow }
 
+/// <summary>A ball's grid cell, attached to its entity so the inspector shows it live.</summary>
+[EntityComponent("chuzzle.cell")]
+public sealed record GridCell(int Row, int Column, BallColor Color);
+
 public enum ExplosionPhase
 {
     CreateParticles,
@@ -139,6 +143,7 @@ public class Ball : IDisposable
     {
         GridCoordinates.row = row;
         GridCoordinates.column = column;
+        _entity.Set(new GridCell(row, column, BallColor));
     }
     
     public void Update(GameTime gameTime)

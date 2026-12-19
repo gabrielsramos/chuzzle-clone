@@ -3,6 +3,7 @@ using ChuzzleClone.GameScripts.Scenes;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using mgcore.Rendering;
+using mgcore.Serialization;
 
 namespace ChuzzleClone;
 
@@ -14,6 +15,8 @@ public class Game1 : Game
     private GameplayScene _gameplayScene = null!;
     public AnimationScene AnimationScene { get; private set; } = null!;
     public SceneKind CurrentScene { get; private set; } = SceneKind.Gameplay;
+    public RenderScene RenderScene => _scene;
+    public bool ShowingSerializedCopy { get; private set; }
     private IGameScene ActiveScene => CurrentScene == SceneKind.Gameplay
         ? _gameplayScene : AnimationScene;
 
@@ -88,20 +91,31 @@ public class Game1 : Game
     public void SwitchScene(SceneKind scene)
     {
         if (!Enum.IsDefined(scene)) throw new ArgumentOutOfRangeException(nameof(scene));
-        if (CurrentScene == scene) return;
+        if (CurrentScene == scene && !ShowingSerializedCopy) return;
         CurrentScene = scene;
+        ShowActiveScene();
+        Console.WriteLine($"[Scenes] Active scene: {scene}");
+    }
+
+    /// <summary>Shows a static copy loaded from saved data in place of the active scene's entities.</summary>
+    public void ShowSerializedCopy(LoadedScene copy)
+    {
+        _scene.Clear();
+        copy.AddTo(_scene);
+        ShowingSerializedCopy = true;
+    }
+
+    public void ShowActiveScene()
+    {
         // Keep one inspection host and publish only the active scene's entities.
         _scene.Clear();
         _scene.AddWorld(ActiveScene.Root);
-        Console.WriteLine($"[Scenes] Active scene: {scene}");
+        ShowingSerializedCopy = false;
     }
 
     protected override void Update(GameTime gameTime)
     {
         ActiveScene.Update(gameTime);
-#if DEBUG
-        InputFocusProbe.Update(this);
-#endif
         
         base.Update(gameTime);
     }

@@ -16,6 +16,7 @@ public class Game1 : Game
     public AnimationScene AnimationScene { get; private set; } = null!;
     public SceneKind CurrentScene { get; private set; } = SceneKind.Gameplay;
     public RenderScene RenderScene => _scene;
+    public Camera Camera { get; private set; } = null!;
     public bool ShowingSerializedCopy { get; private set; }
     private IGameScene ActiveScene => CurrentScene == SceneKind.Gameplay
         ? _gameplayScene : AnimationScene;
@@ -42,6 +43,8 @@ public class Game1 : Game
     protected override void LoadContent()
     {
         _renderer = new Renderer(GraphicsDevice);
+        Camera = new Camera(GraphicsDevice.Viewport);
+        _scene.Camera = Camera;
         
         (BallColor Color, Texture2D Texture)[] ballTextures =
         [

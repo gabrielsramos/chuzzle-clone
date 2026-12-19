@@ -19,8 +19,6 @@ public sealed class GameplayDebugWindow : IDebugWindow
             _verbose = enabled;
             Console.WriteLine($"[Gameplay debug] Verbose logging: {enabled}");
         }, fontSize: 14);
-        ui.Checkbox("input-probe", "Log input focus (diagnostic)", InputFocusProbe.Enabled,
-            enabled => InputFocusProbe.Enabled = enabled, fontSize: 14);
         ui.Space("actions-gap", 8);
         ui.Row("actions", row =>
         {

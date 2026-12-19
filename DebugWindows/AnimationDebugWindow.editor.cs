@@ -1,6 +1,7 @@
 using mgcore.Inspection;
 using ChuzzleClone.GameScripts;
 using System.Runtime.InteropServices;
+using Microsoft.Xna.Framework;
 
 namespace ChuzzleClone;
 
@@ -46,6 +47,16 @@ public sealed class AnimationDebugWindow : IDebugWindow
             row.Button("explosion-duration-down", "−0.1", () => game.AnimationScene.AdjustExplosionDuration(-0.1f));
             row.Button("explosion-duration-up", "+0.1", () => game.AnimationScene.AdjustExplosionDuration(0.1f));
         });
+        Section(ui, "scale", "Ball scale");
+        ui.Row("scale-buttons", row =>
+        {
+            row.Button("scale-reset", "1×", () => game.AnimationScene.SetPreviewScale(Vector2.One));
+            row.Button("scale-double", "2×", () => game.AnimationScene.SetPreviewScale(new Vector2(2f)));
+            row.Button("scale-half", "0.5×", () => game.AnimationScene.SetPreviewScale(new Vector2(0.5f)));
+            row.Button("scale-wide", "2× wide", () => game.AnimationScene.SetPreviewScale(new Vector2(2f, 1f)));
+            row.Button("scale-flip", "Flip X", () => game.AnimationScene.SetPreviewScale(new Vector2(-1f, 1f)));
+        });
+        ui.Label("scale-help", "Scales the ball sprite only; explosion fragments are children and keep their own size.", fontSize: 12);
         Section(ui, "sprite-preview", "Sprite-sheet preview");
         ui.Button("reset", "Reset to first frame", () => game.AnimationScene.Reset());
         ui.Row("frames", row =>

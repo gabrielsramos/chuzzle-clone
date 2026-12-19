@@ -44,6 +44,13 @@ public sealed class AnimationScene : IGameScene
         LogExplosionSettings();
     }
 
+    /// <summary>Scales only the preview ball's sprite; explosion fragments (its children) keep their own scale.</summary>
+    public void SetPreviewScale(Vector2 scale)
+    {
+        _ball.Entity.Scale = scale;
+        Console.WriteLine($"[Animation preview] Ball scale: {scale.X:0.##} x {scale.Y:0.##}");
+    }
+
     public void RestoreExplosionDefaults()
     {
         _ball.ExplosionSpeed = 170f;

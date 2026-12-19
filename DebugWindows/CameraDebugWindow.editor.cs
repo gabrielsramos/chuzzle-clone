@@ -4,18 +4,18 @@ using mgcore.Rendering;
 
 namespace ChuzzleClone;
 
-/// <summary>Test controls for the mgcore camera. Grid dragging assumes the default view, so reset before playing.</summary>
+/// <summary>Test controls for the active scene's camera. Grid dragging assumes the default view, so reset before playing.</summary>
 [DebugWindow("Camera")]
 public sealed class CameraDebugWindow : IDebugWindow
 {
     public void Build(DebugWindowBuilder ui, DebugContext context)
     {
         var game = context.GetGame<Game1>();
-        Camera Cam() => game.Camera;
+        Camera Cam() => (game.Scenes.Active ?? throw new InvalidOperationException("No active scene yet.")).Camera;
         void Move(float x, float y) { Cam().Position += new Vector2(x, y); Log(Cam()); }
 
         ui.Label("title", "Camera", fontSize: 20, color: "#F4C95D");
-        ui.Label("help", "Ball dragging still uses screen coordinates, so Reset before playing.", fontSize: 12);
+        ui.Label("help", "Moves the active scene's camera; each scene has its own. Ball dragging still uses screen coordinates, so Reset before playing.", fontSize: 12);
         ui.Space("gap", 8);
         ui.Label("move-label", "Move camera (world units; content moves the other way)", fontSize: 12);
         ui.Row("move", row =>

@@ -1,4 +1,3 @@
-using ChuzzleClone.GameScripts.Scenes;
 using mgcore.Inspection;
 
 namespace ChuzzleClone;
@@ -12,8 +11,9 @@ public sealed class SceneDebugWindow : IDebugWindow
         ui.Label("title", "Switch scenes", fontSize: 20, color: "#F4C95D");
         ui.Row("scenes", row =>
         {
-            row.Button("gameplay", "Gameplay", () => game.SwitchScene(SceneKind.Gameplay));
-            row.Button("animation", "Animation", () => game.SwitchScene(SceneKind.Animation));
+            // One button per scene the manager found.
+            foreach (var name in game.Scenes.SceneNames.Order(StringComparer.Ordinal))
+                row.Button($"scene-{name}", name, () => game.Scenes.Switch(name));
         });
         ui.Label("state", "Each scene keeps its state while inactive.", fontSize: 12);
     }

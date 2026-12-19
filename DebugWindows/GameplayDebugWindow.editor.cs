@@ -1,3 +1,4 @@
+using ChuzzleClone.GameScripts.Scenes;
 using mgcore.Inspection;
 
 namespace ChuzzleClone;
@@ -10,6 +11,12 @@ public sealed class GameplayDebugWindow : IDebugWindow
     public void Build(DebugWindowBuilder ui, DebugContext context)
     {
         var game = context.GetGame<Game1>();
+        // Grid actions also show the gameplay scene, as before.
+        GameplayScene Gameplay()
+        {
+            game.Scenes.Switch<GameplayScene>();
+            return game.Scenes.Get<GameplayScene>();
+        }
         ui.Label("title", "Gameplay tools", fontSize: 20, color: "#F4C95D");
         ui.Label("game", $"Running: {game.Window.Title}", fontSize: 12, color: "#9AA4B2");
         ui.Space("title-gap", 12);
@@ -30,15 +37,15 @@ public sealed class GameplayDebugWindow : IDebugWindow
         ui.Space("grid-gap", 8);
         ui.Separator("grid-divider");
         ui.Label("grid-title", "Grid animations", fontSize: 16, color: "#F4C95D");
-        ui.Button("explode-all", "Explode all balls", () => game.ExplodeAllBalls());
+        ui.Button("explode-all", "Explode all balls", () => Gameplay().ExplodeAllBalls());
         ui.Row("explode-lines", row =>
         {
-            row.Button("explode-middle-row", "Explode middle row", () => game.ExplodeMiddleRow());
-            row.Button("explode-middle-column", "Explode middle column", () => game.ExplodeMiddleColumn());
+            row.Button("explode-middle-row", "Explode middle row", () => Gameplay().ExplodeMiddleRow());
+            row.Button("explode-middle-column", "Explode middle column", () => Gameplay().ExplodeMiddleColumn());
         });
         ui.Label("middle-help", "Middle targets the 4th row or column of the 6×6 grid.", fontSize: 12);
         ui.Space("reset-gap", 8);
         ui.Separator("reset-divider");
-        ui.Button("reset-grid", "Reset grid", () => game.ResetGrid());
+        ui.Button("reset-grid", "Reset grid", () => Gameplay().ResetGrid());
     }
 }

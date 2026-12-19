@@ -1,13 +1,14 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using mgcore.Rendering;
+using mgcore.Scenes;
 
 namespace ChuzzleClone.GameScripts.Scenes;
 
 /// <summary>A preview workspace; playback is independent of gameplay's idle animation.</summary>
-public sealed class AnimationScene : IGameScene
+public sealed class AnimationScene : Scene
 {
-    private readonly Ball _ball;
+    private Ball _ball = null!;
     private double _elapsed;
     private double _frameDuration = 1.6;
     private bool _previewBallAnimation;
@@ -15,7 +16,7 @@ public sealed class AnimationScene : IGameScene
     public RenderEntity Root { get; } = new() { DebugName = "Animation preview" };
     public bool IsPlaying { get; set; } = true;
     public int CurrentFrame { get; private set; }
-    public int FrameCount { get; }
+    public int FrameCount { get; private set; }
     public double FrameDuration => _frameDuration;
 
     public string ExportSettings() => System.Text.Json.JsonSerializer.Serialize(new
@@ -63,18 +64,20 @@ public sealed class AnimationScene : IGameScene
         $"[Animation preview] Explosion: speed {_ball.ExplosionSpeed:0.##} px/s (±33%), " +
         $"acceleration {_ball.ExplosionAcceleration:0.##} px/s², duration {_ball.ExplosionDuration:0.##} s. Applies to the next explosion.");
 
-    public AnimationScene(Texture2D spriteSheet, Vector2 center)
+    protected override void Load()
     {
+        var spriteSheet = BallTextures.Load(Content).First(sprite => sprite.Color == BallColor.Yellow).Texture;
         FrameCount = spriteSheet.Width / Ball.Width;
         _ball = new Ball(spriteSheet, BallColor.Yellow, 0, 0);
         _ball.Entity.DebugName = "Preview ball";
         _ball.Entity.Color = Color.White;
-        Root.Position = center;
+        Root.Position = GraphicsDevice.Viewport.Bounds.Center.ToVector2();
         Root.AddChild(_ball.Entity);
+        Render.AddWorld(Root);
         Reset();
     }
 
-    public void Update(GameTime gameTime)
+    protected override void Update(GameTime gameTime)
     {
         if (!IsPlaying) return;
         if (_previewBallAnimation)
@@ -143,6 +146,4 @@ public sealed class AnimationScene : IGameScene
             CurrentFrame * Ball.Width, 0, Ball.Width, Ball.Height);
         _ball.Entity.Tags["Frame"] = CurrentFrame.ToString();
     }
-
-    public void Dispose() { }
 }

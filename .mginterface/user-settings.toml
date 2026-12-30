@@ -1,0 +1,28 @@
+# MG Interface settings for this project, saved automatically.
+debug_window = "mgcore.Inspection.SceneEditorWindow"
+
+[layout]
+bottom_height = 189.0
+
+[[layout.panels]]
+panel = "console"
+dock = "bottom"
+open = true
+column = 0
+share = 1.0
+
+[[layout.panels]]
+panel = "entities"
+dock = "left"
+open = true
+column = 0
+width = 218.0
+share = 1.0
+
+[[layout.panels]]
+panel = "debug_windows"
+dock = "left"
+open = true
+column = 1
+width = 300.0
+share = 1.0

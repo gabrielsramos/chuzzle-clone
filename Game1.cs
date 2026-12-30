@@ -27,7 +27,7 @@ public class Game1 : Game
 
     protected override void Initialize()
     {
-        Scenes = new SceneManager(this);
+        Scenes = new SceneManager(this) { ScriptsFolder = "GameScripts/Scenes" };
         Components.Add(Scenes);
         Scenes.Switch<GameplayScene>();
         base.Initialize();
